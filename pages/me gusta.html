@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💛 Me Gusta - TONECU</title>
+
+    <link rel="stylesheet" href="/css/me gusta.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>💛 Tus Canciones que te Gustan</h1>
+        <p class="subtitle">Lista de todas las canciones que marcaste con 💛</p>
+
+        <div id="likedList" class="liked-list">
+     
+            <div class="song-card" onclick="playSong(1)">
+                <img src="/img/images.jfif" class="song-img">
+                <div class="song-info">
+                    <h3>Sweet Dreams</h3>
+                    <p>Marilyn Manson</p>
+                </div>
+           
+                <button class="like-btn" onclick="addToLikes({
+                    id: 1,
+                    title: 'Sweet Dreams',
+                    artist: 'Marilyn Manson',
+                    url: '/music/sweet-dreams',
+                    cover: '/img/'
+                }); event.stopPropagation();">💛</button>
+
+             
+                <button class="remove-btn" onclick="removeFromLikes(1); event.stopPropagation();">❌</button>
+            </div>
+        </div>
+
+        <a href="/pages/inicio.html" class="back-btn">⬅ Volver al Inicio</a>
+
+    </div>
+
+ 
+    <div class="player">
+        <div class="player-left">
+            <img id="playerCover" src="/img/img1.png" class="song-cover">
+            <div class="player-song-info">
+                <h4 id="currentSong">Selecciona una canción</h4>
+                <p id="currentArtist">—</p>
+            </div>
+        </div>
+
+        <div class="player-center">
+            <div class="controls-row">
+                <button id="shuffleBtn" class="icon-btn">🔀</button>
+                <button id="prevBtn" class="icon-btn">⏮</button>
+                <button id="playBtn" class="play-main">▶</button>
+                <button id="nextBtn" class="icon-btn">⏭</button>
+                <button id="repeatBtn" class="icon-btn">🔁</button>
+            </div>
+
+            <div class="progress-container">
+                <span id="currentTime">0:00</span>
+                <input type="range" id="progressBar" value="0" min="0" max="100">
+                <span id="totalTime">0:00</span>
+            </div>
+        </div>
+
+        <div class="player-right">
+            <span>🔊</span>
+          <input type="range" id="volumeControl" min="0" max="1" step="0.01" value="0.8">
+
+        </div>
+    </div>
+
+    <audio id="audioPlayer" preload="metadata"></audio>
+
+    <script src="/js/me gusta.js"></script>
+</body>
+</html>
